@@ -3,8 +3,16 @@ import { twMerge } from "tailwind-merge"
 import styles from "../../../styles/exp.module.css"
 import Link from "next/link";
 
-export default async function Experience({ params }){
-  const { id } = params;
+export const dynamic = 'force-dynamic';
+
+interface PageProps {
+  params: Promise<{
+    id: string;
+  }>;
+}
+
+export default async function Experience({ params }: PageProps) {
+  const { id } = await params;
 
   const response = await fetch(
     `https://apiexperiencemyport.azurewebsites.net/api/v01/exp/${id}`);
